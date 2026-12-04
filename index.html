@@ -1,0 +1,547 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>Para Amy ❤️</title>
+    <link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@700&family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --rosa-principal: #ff4d88;
+            --rosa-suave: #ffe6ee;
+            --rosa-oscuro: #c9184a;
+            --fondo: #fff0f5;
+            --texto: #4a2c36;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Poppins', sans-serif;
+            background: linear-gradient(135deg, #fff0f5 0%, #ffe3ec 100%);
+            color: var(--texto);
+            overflow-x: hidden;
+            min-height: 100vh;
+        }
+
+        /* Pantalla de Inicio (Sobre) */
+        #pantalla-inicio {
+            position: fixed;
+            inset: 0;
+            background: radial-gradient(circle, #ffccd5 0%, #ff8fa3 100%);
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            z-index: 1000;
+            transition: opacity 0.8s ease, visibility 0.8s ease;
+            cursor: pointer;
+            padding: 20px;
+            text-align: center;
+        }
+
+        #pantalla-inicio.oculto {
+            opacity: 0;
+            visibility: hidden;
+            pointer-events: none;
+        }
+
+        .sobre-contenedor {
+            background: white;
+            padding: 40px 30px;
+            border-radius: 25px;
+            box-shadow: 0 20px 50px rgba(201, 24, 74, 0.3);
+            animation: latido 2s infinite;
+            max-width: 340px;
+            width: 100%;
+            border: 3px solid #ffb3c6;
+        }
+
+        .icono-sobre {
+            font-size: 70px;
+            margin-bottom: 15px;
+            display: block;
+        }
+
+        .sobre-contenedor h2 {
+            font-family: 'Dancing Script', cursive;
+            font-size: 2.2rem;
+            color: var(--rosa-oscuro);
+            margin-bottom: 10px;
+        }
+
+        .btn-abrir {
+            display: inline-block;
+            margin-top: 15px;
+            padding: 12px 28px;
+            background: linear-gradient(45deg, var(--rosa-principal), var(--rosa-oscuro));
+            color: white;
+            border-radius: 50px;
+            font-weight: 600;
+            font-size: 1rem;
+            box-shadow: 0 5px 15px rgba(255, 77, 136, 0.4);
+        }
+
+        @keyframes latido {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.05); }
+        }
+
+        /* Control de música flotante */
+        #btn-musica {
+            position: fixed;
+            top: 15px;
+            right: 15px;
+            z-index: 900;
+            background: rgba(255, 255, 255, 0.85);
+            backdrop-filter: blur(5px);
+            border: 2px solid var(--rosa-principal);
+            color: var(--rosa-oscuro);
+            padding: 8px 15px;
+            border-radius: 50px;
+            font-size: 0.85rem;
+            font-weight: 600;
+            cursor: pointer;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+            display: none;
+        }
+
+        /* Contenedor Principal */
+        .contenedor {
+            max-width: 900px;
+            margin: 0 auto;
+            padding: 40px 20px 80px;
+            position: relative;
+            z-index: 10;
+        }
+
+        /* Tarjeta de la Carta */
+        .carta {
+            background: rgba(255, 255, 255, 0.92);
+            backdrop-filter: blur(10px);
+            border-radius: 25px;
+            padding: 40px 30px;
+            box-shadow: 0 15px 35px rgba(255, 77, 136, 0.15);
+            border: 2px solid #ffc2d1;
+            margin-bottom: 50px;
+            position: relative;
+        }
+
+        .etiqueta-gamer {
+            display: inline-block;
+            background: var(--rosa-suave);
+            color: var(--rosa-oscuro);
+            padding: 5px 15px;
+            border-radius: 20px;
+            font-size: 0.8rem;
+            font-weight: 600;
+            margin-bottom: 15px;
+            letter-spacing: 0.5px;
+        }
+
+        .carta h1 {
+            font-family: 'Dancing Script', cursive;
+            font-size: 2.8rem;
+            color: var(--rosa-oscuro);
+            line-height: 1.2;
+            margin-bottom: 25px;
+        }
+
+        .carta p {
+            font-size: 1.05rem;
+            line-height: 1.8;
+            margin-bottom: 18px;
+            text-align: justify;
+        }
+
+        .destacado {
+            color: var(--rosa-oscuro);
+            font-weight: 600;
+        }
+
+        .caja-disculpa {
+            background: #fff5f8;
+            border-left: 4px solid var(--rosa-principal);
+            padding: 20px;
+            border-radius: 0 15px 15px 0;
+            margin-top: 25px;
+            font-style: italic;
+        }
+
+        .firma {
+            text-align: right;
+            font-family: 'Dancing Script', cursive;
+            font-size: 2rem;
+            color: var(--rosa-oscuro);
+            margin-top: 25px;
+        }
+
+        /* Sección de Galería (Fotos y Videos) */
+        .titulo-galeria {
+            text-align: center;
+            font-family: 'Dancing Script', cursive;
+            font-size: 2.6rem;
+            color: var(--rosa-oscuro);
+            margin-bottom: 35px;
+        }
+
+        .fila-recuerdo {
+            display: flex;
+            align-items: center;
+            gap: 30px;
+            background: rgba(255, 255, 255, 0.88);
+            padding: 22px;
+            border-radius: 22px;
+            margin-bottom: 30px;
+            box-shadow: 0 10px 25px rgba(201, 24, 74, 0.1);
+            border: 1px solid #ffccd5;
+            transition: transform 0.3s ease;
+        }
+
+        .fila-recuerdo:hover {
+            transform: translateY(-5px);
+        }
+
+        .fila-recuerdo:nth-child(even) {
+            flex-direction: row-reverse;
+        }
+
+        /* Cuadro para Foto / Video */
+        .marco-media {
+            flex: 0 0 280px;
+            background: white;
+            padding: 10px 10px 25px 10px;
+            border-radius: 15px;
+            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.12);
+            border: 2px solid #ffe5ec;
+        }
+
+        .marco-media img,
+        .marco-media video {
+            width: 100%;
+            height: 340px;
+            object-fit: cover;
+            border-radius: 10px;
+            display: block;
+        }
+
+        .texto-media {
+            flex: 1;
+            padding: 10px;
+        }
+
+        .texto-media h3 {
+            font-family: 'Dancing Script', cursive;
+            font-size: 2rem;
+            color: var(--rosa-oscuro);
+            margin-bottom: 10px;
+        }
+
+        .texto-media p {
+            font-size: 1rem;
+            line-height: 1.7;
+            color: #593642;
+        }
+
+        /* Lluvia de rosas y corazones */
+        #lluvia-contenedor {
+            position: fixed;
+            inset: 0;
+            pointer-events: none;
+            z-index: 5;
+            overflow: hidden;
+        }
+
+        .particula-caida {
+            position: absolute;
+            top: -50px;
+            user-select: none;
+            animation: caer linear forwards;
+        }
+
+        @keyframes caer {
+            to {
+                transform: translateY(110vh) rotate(360deg);
+            }
+        }
+
+        /* Rastro de corazones al deslizar el dedo */
+        .corazon-dedo {
+            position: fixed;
+            pointer-events: none;
+            z-index: 999;
+            font-size: 20px;
+            animation: flotarDesaparecer 1s ease-out forwards;
+            transform: translate(-50%, -50%);
+        }
+
+        @keyframes flotarDesaparecer {
+            0% {
+                opacity: 1;
+                transform: translate(-50%, -50%) scale(0.6);
+            }
+            100% {
+                opacity: 0;
+                transform: translate(-50%, -120%) scale(1.4);
+            }
+        }
+
+        /* Adaptación para celulares */
+        @media (max-width: 768px) {
+            .carta {
+                padding: 30px 20px;
+            }
+            .carta h1 {
+                font-size: 2.3rem;
+            }
+            .fila-recuerdo,
+            .fila-recuerdo:nth-child(even) {
+                flex-direction: column;
+                text-align: center;
+                gap: 15px;
+            }
+            .marco-media {
+                flex: none;
+                width: 100%;
+                max-width: 310px;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Audio de fondo -->
+    <audio id="musica" loop preload="auto">
+        <source src="cancion.mp3" type="audio/mpeg">
+    </audio>
+
+    <!-- Botón flotante para pausar/reproducir -->
+    <button id="btn-musica" onclick="alternarMusica()">🎵 Pausar música</button>
+
+    <!-- Lluvia de rosas y corazones -->
+    <div id="lluvia-contenedor"></div>
+
+    <!-- Pantalla inicial para hacer clic -->
+    <div id="pantalla-inicio" onclick="iniciarExperiencia()">
+        <div class="sobre-contenedor">
+            <span class="icono-sobre">💌</span>
+            <h2>Tienes un mensaje especial, Amy</h2>
+            <p style="font-size: 0.9rem; color: #7a4b5a;">Sube un poquito el volumen antes de entrar</p>
+            <div class="btn-abrir">Haz clic aquí ✨</div>
+        </div>
+    </div>
+
+    <!-- Contenido Principal -->
+    <div class="contenedor">
+        
+        <!-- Carta -->
+        <article class="carta">
+            <span class="etiqueta-gamer">🎮 Dúo Dinámico • Booyah en el corazón</span>
+            <h1>Para Amy: Mi Jugadora Favorita y Mi Ratoncita 🐭❤️</h1>
+            
+            <p>
+                Quién diría que un simple <span class="destacado">match en Tinder</span> se convertiría en mi parte favorita del día. Desde que empezamos a hablar y a compartir partidas en <span class="destacado">Free Fire</span>, me di cuenta de que no solo encontré a alguien increíble, sino a la compañera perfecta dentro y fuera del juego.
+            </p>
+
+            <p>
+                Me encanta absolutamente todo de ti: tu forma de ser, tu carita preciosa y hasta cuando te pones <span class="destacado">renegona y celosita</span> mientras jugamos. Aunque a veces me hagas renegar un poquito, la verdad es que tus celos y tu carácter me parecen de lo más tierno del mundo, porque me hacen sentir que te importo.
+            </p>
+
+            <div class="caja-disculpa">
+                <p style="margin-bottom: 0;">
+                    <strong>Quiero pedirte perdón de corazón:</strong> Sé que me equivoqué con mis celos hacia tus amigos y lamento mucho haberme comportado así. Lo único que realmente me importa es estar a tu lado, cuidarte y verte feliz. Si estar contigo significa compartir momentos y llevarme bien con tus amigos, lo haré con gusto, porque tú vales muchísimo más que cualquier orgullo o inseguridad.
+                </p>
+            </div>
+
+            <div class="firma">
+                Con mucho cariño, tu dúo ❤️
+            </div>
+        </article>
+
+        <!-- Galería -->
+        <h2 class="titulo-galeria">Lo bonita que eres, mi niña ✨</h2>
+
+        <!-- Imagen 1 -->
+        <div class="fila-recuerdo">
+            <div class="marco-media">
+                <img src="imagen1.jpeg" alt="Amy 1">
+            </div>
+            <div class="texto-media">
+                <h3>Esa mirada que desarma</h3>
+                <p>
+                    No necesitas ni una sola palabra para transmitir tanto. Con esa mirada y esa carita tan linda, tienes el poder de alegrarme cualquier día pesado en cuestión de segundos.
+                </p>
+            </div>
+        </div>
+
+        <!-- Imagen 2 -->
+        <div class="fila-recuerdo">
+            <div class="marco-media">
+                <img src="imagen2.jpeg" alt="Amy 2">
+            </div>
+            <div class="texto-media">
+                <h3>Mi ratoncita preciosa</h3>
+                <p>
+                    Eres tan fotogénica y natural que parece imposible que salgas mal en algo. Me encanta cómo brillas sin siquiera intentarlo; eres simplemente hermosa de pies a cabeza.
+                </p>
+            </div>
+        </div>
+
+        <!-- Video 1 -->
+        <div class="fila-recuerdo">
+            <div class="marco-media">
+                <video src="video1.mp4" autoplay loop muted playsinline></video>
+            </div>
+            <div class="texto-media">
+                <h3>Puro encanto en movimiento</h3>
+                <p>
+                    Cada gesto tuyo tiene una magia especial. Me quedo bobo viéndote porque tienes una belleza que atrapa y una vibra que hace que quiera pasar horas contigo.
+                </p>
+            </div>
+        </div>
+
+        <!-- Video 2 -->
+        <div class="fila-recuerdo">
+            <div class="marco-media">
+                <video src="video2.mp4" autoplay loop muted playsinline></video>
+            </div>
+            <div class="texto-media">
+                <h3>Tan linda cuando te concentras</h3>
+                <p>
+                    Ya sea en medio de una partida intensa o en tu día a día, siempre te ves espectacular. Tienes esa mezcla perfecta entre dulzura y carácter que me tiene encantado.
+                </p>
+            </div>
+        </div>
+
+        <!-- Video 3 -->
+        <div class="fila-recuerdo">
+            <div class="marco-media">
+                <video src="video3.mp4" autoplay loop muted playsinline></video>
+            </div>
+            <div class="texto-media">
+                <h3>Un rostro inolvidable</h3>
+                <p>
+                    Hasta tus gestos más espontáneos son arte. No hay filtro que supere lo linda que eres en persona y lo mucho que me gusta verte sonreír.
+                </p>
+            </div>
+        </div>
+
+        <!-- Video 4 -->
+        <div class="fila-recuerdo">
+            <div class="marco-media">
+                <video src="video4.mp4" autoplay loop muted playsinline></video>
+            </div>
+            <div class="texto-media">
+                <h3>Siempre quiero verte así</h3>
+                <p>
+                    Gracias por aparecer en mi vida y hacerla más bonita. Pase lo que pase, aquí tienes a alguien que te admira muchísimo y que siempre va a querer hacerte sentir especial.
+                </p>
+            </div>
+        </div>
+
+    </div>
+
+    <script>
+        const musica = document.getElementById('musica');
+        const btnMusica = document.getElementById('btn-musica');
+        const pantallaInicio = document.getElementById('pantalla-inicio');
+
+        // Iniciar música y ocultar sobre
+        function iniciarExperiencia() {
+            pantallaInicio.classList.add('oculto');
+            btnMusica.style.display = 'block';
+            
+            musica.volume = 0.8;
+            musica.play().catch(error => {
+                console.log("El navegador bloqueó la reproducción automática:", error);
+            });
+        }
+
+        // Pausar o reanudar música
+        function alternarMusica() {
+            if (musica.paused) {
+                musica.play();
+                btnMusica.textContent = '🎵 Pausar música';
+            } else {
+                musica.pause();
+                btnMusica.textContent = '▶️ Reproducir música';
+            }
+        }
+
+        // Lluvia constante de rosas y corazones
+        const lluviaContenedor = document.getElementById('lluvia-contenedor');
+        const emojisLluvia = ['🌹', '🌸', '💖', '💗', '🌷', '✨'];
+
+        function crearParticulaLluvia() {
+            const particula = document.createElement('div');
+            particula.classList.add('particula-caida');
+            particula.textContent = emojisLluvia[Math.floor(Math.random() * emojisLluvia.length)];
+            
+            particula.style.left = Math.random() * 100 + 'vw';
+            particula.style.fontSize = (Math.random() * 14 + 14) + 'px';
+            particula.style.opacity = Math.random() * 0.6 + 0.4;
+            
+            const duracion = Math.random() * 4 + 4; // entre 4 y 8 segundos
+            particula.style.animationDuration = duracion + 's';
+            
+            lluviaContenedor.appendChild(particula);
+
+            setTimeout(() => {
+                particula.remove();
+            }, duracion * 1000);
+        }
+
+        setInterval(crearParticulaLluvia, 400);
+
+        // Rastro de corazones rosados al deslizar el dedo o mover el mouse
+        const corazonesDedo = ['🩷', '💖', '💕', '💓', '💗'];
+        let ultimoTiempo = 0;
+
+        function crearCorazonTactil(x, y) {
+            const ahora = Date.now();
+            if (ahora - ultimoTiempo < 45) return; // Controla densidad para fluidez en móvil
+            ultimoTiempo = ahora;
+
+            const corazon = document.createElement('div');
+            corazon.classList.add('corazon-dedo');
+            corazon.textContent = corazonesDedo[Math.floor(Math.random() * corazonesDedo.length)];
+            
+            // Ligera variación aleatoria alrededor del dedo
+            const offsetX = (Math.random() - 0.5) * 20;
+            const offsetY = (Math.random() - 0.5) * 20;
+            
+            corazon.style.left = (x + offsetX) + 'px';
+            corazon.style.top = (y + offsetY) + 'px';
+            corazon.style.fontSize = (Math.random() * 12 + 16) + 'px';
+
+            document.body.appendChild(corazon);
+
+            setTimeout(() => {
+                corazon.remove();
+            }, 1000);
+        }
+
+        // Eventos táctiles (celular)
+        document.addEventListener('touchmove', (e) => {
+            if (e.touches.length > 0) {
+                crearCorazonTactil(e.touches[0].clientX, e.touches[0].clientY);
+            }
+        }, { passive: true });
+
+        document.addEventListener('touchstart', (e) => {
+            if (e.touches.length > 0) {
+                crearCorazonTactil(e.touches[0].clientX, e.touches[0].clientY);
+            }
+        }, { passive: true });
+
+        // Eventos de mouse (PC)
+        document.addEventListener('mousemove', (e) => {
+            crearCorazonTactil(e.clientX, e.clientY);
+        });
+    </script>
+</body>
+</html>
